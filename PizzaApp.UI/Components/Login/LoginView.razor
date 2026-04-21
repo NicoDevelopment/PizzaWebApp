@@ -1,0 +1,34 @@
+@rendermode InteractiveServer
+
+
+@if (IsOpen)
+{
+    <div class="auth-backdrop">
+        <div class="auth-modal">
+
+            <h2>@(isLogin ? "Login" : "Register")</h2>
+
+            <input placeholder="Email" @bind="Email" />
+            <input type="password" placeholder="Password" @bind="Password" />
+
+            @if (!isLogin)
+            {
+                <input placeholder="Username" @bind="Name" />
+                <input placeholder="Address" @bind="Address" />
+            }
+
+            <button @onclick="Submit">
+                @(isLogin ? "Login" : "Register")
+            </button>
+
+            <p @onclick="ToggleMode" class="toggle">
+                @(isLogin ? "No account? Register" : "Have account? Login")
+            </p>
+
+            <button class="close" @onclick="Close">X</button>
+
+        </div>
+    </div>
+}
+
+    

@@ -1,0 +1,66 @@
+@rendermode InteractiveServer
+
+<div class="cart-panel">
+    <div class="cart-header">
+        <h3>🛒 Cart</h3>
+    </div>
+
+    @if (!Cart.Any())
+    {
+        <div class="empty-cart">
+            <p>No items yet</p>
+        </div>
+    }
+    else
+    {
+        <div class="cart-list">
+            @foreach (var item in Cart)
+            {
+                <div class="cart-item-card">
+                    <div class="cart-item-top">
+                        <div class="cart-item-info">
+                            <strong>@item.Name</strong>
+                        </div>
+
+                        <div class="cart-item-price">
+                            €@((item.Price * item.Quantity).ToString("0.00"))
+                        </div>
+                    </div>
+
+                    <div class="cart-item-bottom">
+                        <div class="quantity-controls">
+                            <button class="qty-btn" @onclick="() => DecreaseQuantity(item.MenuItemId)">−</button>
+                            <span class="qty-value">@item.Quantity</span>
+                            <button class="qty-btn" @onclick="() => IncreaseQuantity(item.MenuItemId)">+</button>
+                        </div>
+
+                        <button class="remove-btn" @onclick="() => Remove(item.MenuItemId)">
+                            Remove
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="cart-footer">
+            <EditForm Model="@CreateOrderDto" OnValidSubmit="PlaceOrder">
+                <DataAnnotationsValidator />
+                
+                <div class="address-box">
+                    <InputText class="address-input" @bind-Value="CreateOrderDto.DeliveringAddress"
+                               placeholder="Enter your address" />
+
+                    <ValidationMessage For="@(() => CreateOrderDto.DeliveringAddress)" />
+                </div>
+
+                <button type="submit" class="checkout-btn" disabled="@(!Cart.Any())">
+                    <span class="checkout-count">@Cart.Sum(x => x.Quantity)</span>
+                    <span class="checkout-text">Order</span>
+                    <span class="checkout-price">
+                        €@Cart.Sum(item => item.Price * item.Quantity).ToString("0.00")
+                    </span>
+                </button>
+            </EditForm>
+        </div>
+    }
+</div>

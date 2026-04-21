@@ -1,0 +1,19 @@
+
+@namespace PizzaApp.UI.Components.Pizza.PizzaCard
+
+<div class="card">
+    <img src="@MenuItem.ImageUrl" alt="@MenuItem.Name" />
+
+    <div class="overlay">
+        <div class="info">
+            <h4>@MenuItem.Name</h4>
+            <p class="price">€@MenuItem.Price</p>
+
+            <p class="description">
+                @MenuItem.Description
+            </p>
+        </div>
+
+        <button class="add-btn" @onclick="AddToCart">+</button>
+    </div>
+</div>

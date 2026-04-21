@@ -1,0 +1,34 @@
+@page "/navbar"
+@rendermode InteractiveServer
+@namespace PizzaApp.UI.Components.NavBar
+@using PizzaApp.UI.Components.Login
+@using PizzaApp.UI.Components.Order
+
+<div class="navbar">
+    <div class="logo" @onclick="@(() => NavigateToCategory("pizza"))">🍕 Pizza Shop</div>
+
+
+    <div class="tabs">
+        <button class="@GetClass("pizza")" @onclick="@(() => NavigateToCategory("pizza"))">Pizza</button>
+        <button class="@GetClass("drink")" @onclick="@(() => NavigateToCategory("drink"))">Drinks</button>
+        <button class="@GetClass("dessert")" @onclick="@(() => NavigateToCategory("dessert"))">Dessert</button>
+    </div>
+
+    <div class="login">
+        @if (Customer is not null)
+        {
+            <button @onclick="ShowHideOrders">
+                Show Orders
+            </button>
+        }
+        <button @onclick="ShowHideLogin">
+            @(Customer is null ? "Log in" : $"{Customer.Name} - Sign Out")
+        </button>
+    </div>
+</div>
+
+<LoginView IsOpen="showLogin" OnClose="ShowHideLogin"/>
+
+<OrderView ShowOrderView="showOrderView" OnClose="ShowHideOrders"/>
+
+

@@ -1,0 +1,9 @@
+
+<div class="notification-container">
+    @foreach (var notification in notifications)
+    {
+        <div class="notification @notification.Type">
+            @notification.Message
+        </div>
+    }
+</div>

@@ -1,0 +1,76 @@
+@rendermode InteractiveServer
+
+@if (ShowOrderView)
+{
+    <div class="orders-backdrop" @onclick="Close">
+        <div class="orders-modal" @onclick:stopPropagation="true">
+            <button class="orders-close" @onclick="Close">X</button>
+        
+            @if (!Orders.Any())
+            {
+                <div class="empty-orders">
+                    <p>You have placed no orders yet.</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var order in Orders)
+                {
+                    <div class="order-card">
+
+                        <!-- HEADER -->
+                        <div class="order-header">
+                            <div>
+                                <span class="label">Order</span>
+                                <strong>#@order.Id</strong>
+                            </div>
+
+                            <div>
+                                <span class="label">Date</span>
+                                <strong>@order.OrderDateTime.ToString("dd MMM yyyy")</strong>
+                            </div>
+
+                            <div>
+                                <span class="label">Status</span>
+                                <span class="status">Shipped</span>
+                            </div>
+                        </div>
+
+                        <table class="order-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var item in order.OrderItems)
+                                {
+                                    <tr>
+                                        <td>@item.MenuItemName</td>
+                                        <td>€@item.UnitPrice.ToString("0.00")</td>
+                                        <td>@item.Quantity</td>
+                                        <td>€@((item.UnitPrice * item.Quantity).ToString("0.00"))</td>
+                                    </tr>
+                                }
+                            </tbody>
+
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="total-label">Total</td>
+                                    <td class="total-value">
+                                        €@order.TotalAmount.ToString("0.00")
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                    </div>
+                }
+            }
+        </div>
+    </div>
+}

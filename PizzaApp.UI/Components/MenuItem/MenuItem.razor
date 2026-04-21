@@ -1,0 +1,30 @@
+@page "/"
+@rendermode InteractiveServer
+
+@namespace PizzaApp.UI.Components.Main
+@using PizzaApp.Application.DTOs
+@using PizzaApp.UI.Components.Pizza.PizzaCard
+
+@if (!string.IsNullOrWhiteSpace(ErrorMessage))
+{
+    <p>Error loading menu items: @ErrorMessage</p>
+}
+else if (MenuItems is null)
+{
+    <p>Loading menu items...</p>
+}
+else if (MenuItems.Count == 0)
+{
+    <p>No items available.</p>
+}
+else
+{
+    <div class="pizza-grid">
+        @foreach (MenuItemDTO menuItem in MenuItems)
+        {
+            <div class="pizza-item">
+                <CardView MenuItem="menuItem" OnAdd="HandleAddToCart" />
+            </div>
+        }
+    </div>
+}

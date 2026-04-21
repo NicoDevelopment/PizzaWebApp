@@ -1,0 +1,95 @@
+############################
+# Build folders
+############################
+bin/
+obj/
+out/
+dist/
+build/
+
+############################
+# User-specific files
+############################
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+############################
+# Logs
+############################
+*.log
+
+############################
+# VS Code
+############################
+.vscode/
+
+############################
+# Visual Studio
+############################
+.vs/
+
+############################
+# Rider
+############################
+.idea/
+
+############################
+# Node (React Native / Expo)
+############################
+node_modules/
+.expo/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+############################
+# Expo / React Native
+############################
+.expo/
+.expo-shared/
+*.expo
+web-build/
+
+############################
+# Environment variables (IMPORTANT)
+############################
+.env
+.env.*
+!.env.example
+
+############################
+# OS files
+############################
+.DS_Store
+Thumbs.db
+
+############################
+# Publish output
+############################
+publish/
+
+############################
+# SQLite / local DB (if any)
+############################
+*.db
+*.sqlite
+
+############################
+# Secrets (VERY IMPORTANT)
+############################
+appsettings.Development.json
+appsettings.Local.json
+
+############################
+# JetBrains Rider cache
+############################
+.idea/
+
+############################
+# Coverage / test results
+############################
+TestResults/
+coverage/

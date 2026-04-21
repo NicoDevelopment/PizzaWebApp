@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="PizzaApp.API/PizzaApp.API.csproj" />
+  <Project Path="PizzaApp.Application/PizzaApp.Application.csproj" />
+  <Project Path="PizzaApp.Domain/PizzaApp.Domain.csproj" />
+  <Project Path="PizzaApp.Infrastructure/PizzaApp.Infrastructure.csproj" />
+  <Project Path="PizzaApp.UI/PizzaApp.UI.csproj" />
+</Solution>

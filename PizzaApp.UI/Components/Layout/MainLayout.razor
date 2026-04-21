@@ -1,0 +1,44 @@
+﻿@using PizzaApp.UI.Components.Login
+@using PizzaApp.UI.Components.NavBar
+@using PizzaApp.UI.Components.Cart
+@using PizzaApp.UI.Components.Notification
+@using PizzaApp.UI.State
+@inherits LayoutComponentBase
+
+<div class="app-shell">
+  
+    <NavBar />
+    
+    <Notification />
+
+    <div class="main-body">
+        <div class="content-area">
+            @Body
+        </div>
+
+        <div class="cart-area">
+            <CartView />
+        </div>
+
+    </div>
+
+</div>
+
+@inject CustomerState CustomerState
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await CustomerState.OnInitialiseAsync();
+            StateHasChanged();
+        }
+    }
+}
+
+@* <div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div> *@

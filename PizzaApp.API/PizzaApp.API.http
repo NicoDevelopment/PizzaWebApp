@@ -1,0 +1,6 @@
+@PizzaApp.API_HostAddress = http://localhost:5270
+
+GET {PizzaApp.API_HostAddress}/api/v1/Pizza/
+Accept: application/json
+
+###

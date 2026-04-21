@@ -1,0 +1,628 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #d62828;
+    color: white;
+    padding: 15px 30px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.tabs button {
+    margin: 0 10px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.tabs button:hover {
+    text-decoration: underline;
+}
+
+
+.tabs button.active {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.login
+{
+    display: flex;
+    gap: 2em;
+    justify-content: space-between;
+}
+
+.login button {
+    background: white;
+    color: #d62828;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+
+.layout {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.content {
+    flex: 1.7;
+}
+
+.cart {
+    flex: 1.3;
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 10px;
+    min-width: 420px;
+}
+
+.card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    height: 220px;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    color: white;
+}
+
+.info {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px;
+    height: 70px;
+    transition: 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover .info {
+    height: 140px;
+}
+
+.price {
+    font-weight: bold;
+}
+
+.description {
+    font-size: 13px;
+    margin-top: 5px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.card:hover .description {
+    opacity: 1;
+}
+
+.add-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: #d62828;
+    border: none;
+    color: white;
+    font-size: 20px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.pizza-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 300px));
+    gap: 20px;
+}
+
+.pizza-item {
+    padding: 15px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+
+.cart-panel {
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 90px;
+    border: 1px solid #f0f0f0;
+
+    max-height: calc(100vh - 200px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cart-header {
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.cart-header h3 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1f1f1f;
+}
+
+.empty-cart {
+    padding: 20px 0;
+    color: #666;
+    font-size: 16px;
+}
+
+input:invalid {
+    border-color: #e74c3c;
+}
+.required {
+    color: red;
+    margin-left: 4px;
+}
+input.input-validation-error {
+    border-color: #e74c3c;
+}
+.validation-message {
+    color: #e74c3c;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.cart-list {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    padding-right: 6px;
+}
+
+.cart-footer {
+    flex-shrink: 0;
+    padding-top: 18px;
+    padding-bottom: 4px;
+    border-top: 1px solid #ececec;
+    background: #fff;
+}
+
+.cart-item-card {
+    padding: 18px 0;
+    border-bottom: 1px dashed #d8d8d8;
+}
+
+.cart-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.cart-item-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.cart-item-info strong {
+    display: block;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    color: #1f1f1f;
+    word-break: break-word;
+}
+
+.cart-item-price {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1f1f1f;
+    white-space: nowrap;
+}
+
+.cart-item-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.qty-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: #f3f3f3;
+    color: #666;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s ease;
+}
+
+.qty-btn:hover {
+    background: #e7e7e7;
+}
+
+.qty-value {
+    min-width: 20px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.remove-btn {
+    border: none;
+    background: transparent;
+    color: #d65b73;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.remove-btn:hover {
+    color: #bf3d57;
+    text-decoration: underline;
+}
+
+.address-box {
+    margin-top: 18px;
+    margin-bottom: 18px;
+}
+
+.address-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 18px;
+    border: 2px dashed #d8d8d8;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: #333;
+    background: #fff;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.address-input::placeholder {
+    color: #999;
+}
+
+.address-input:focus {
+    border-color: #bdbdbd;
+    background: #fcfcfc;
+}
+
+.cart-total-box {
+    margin-bottom: 20px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.05rem;
+    color: #1f1f1f;
+}
+
+.total-row span {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.total-row strong {
+    font-size: 1.8rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.checkout-btn {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    background: #7fb53d;
+    color: white;
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.checkout-btn:hover {
+    background: #729f36;
+}
+
+.checkout-count {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.checkout-text {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.checkout-price {
+    font-size: 1.2rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.notification {
+    padding: 12px 20px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    animation: fadeIn 0.3s ease;
+}
+
+.notification.success {
+    background-color: #2ecc71;
+}
+
+.notification.error {
+    background-color: #e74c3c;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999999;
+}
+
+.auth-modal {
+    position: relative;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 320px;
+
+    display: block;
+}
+
+
+.auth-modal  input {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 8px;
+}
+
+.auth-modal  button {
+    padding: 10px;
+    background: #d62828;
+    color: white;
+    border: none;
+}
+
+.auth-modal button:not(.close) {
+    width: 100%;
+}
+
+.toggle {
+    cursor: pointer;
+    color: blue;
+    margin-top: 10px;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: auto;        
+    padding: 4px 8px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.order-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.label {
+    font-size: 12px;
+    color: #888;
+}
+
+.order-header strong {
+    font-size: 16px;
+}
+
+.status {
+    background: #ffe082;
+    color: #8a6d00;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.order-table th {
+    text-align: left;
+    padding: 12px;
+    font-size: 14px;
+    color: #555;
+    background: #f5f5f5;
+}
+
+.order-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.order-table tbody tr:hover {
+    background: #fafafa;
+}
+
+.total-label {
+    text-align: right;
+    font-weight: bold;
+}
+
+.total-value {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.empty-orders {
+    background: linear-gradient(180deg, #fff 0%, #fafafa 100%);
+    border: 1px dashed #ddd;
+    border-radius: 18px;
+    padding: 48px 24px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.empty-orders p {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #666;
+}
+
+.orders-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.orders-modal {
+    position: relative;
+    width: min(900px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    display: block;
+}
+
+.orders-modal h2 {
+    margin: 0 0 20px 0;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1f1f1f;
+}
+
+.orders-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #f3f3f3;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
