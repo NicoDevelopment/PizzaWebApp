@@ -21,6 +21,7 @@ builder.Services.AddScoped<NavBarService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<CustomerState>();
+builder.Services.AddScoped<PaymentService>();
 
 
 var app = builder.Build();

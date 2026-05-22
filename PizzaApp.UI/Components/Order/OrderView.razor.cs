@@ -12,6 +12,8 @@ public partial class OrderView : ComponentBase, IDisposable
     [Inject] public required IJSRuntime Jsscript { get; set; }
     [Inject] public required TokenService TokenService { get; set; }
     [Inject] public required CustomerState CustomerState { get; set; }
+    [Inject] public required PaymentService PaymentService { get; set; }
+    [Inject] public required NavigationManager Navigation { get; set; }
     [Parameter] public bool ShowOrderView { get; set; }
     [Parameter] public EventCallback OnClose { get; set; }
 
@@ -35,6 +37,14 @@ public partial class OrderView : ComponentBase, IDisposable
         StateHasChanged();
     }
 
+    private async Task PayNow(int orderId)
+    {
+        var url = await PaymentService.CreateCheckout(orderId);
+        if (!string.IsNullOrEmpty(url))
+        {
+            Navigation.NavigateTo(url, forceLoad: true);
+        }
+    }
     private async Task Close()
     {
         await OnClose.InvokeAsync();

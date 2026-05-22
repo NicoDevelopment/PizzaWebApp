@@ -21,7 +21,7 @@
                         <!-- HEADER -->
                         <div class="order-header">
                             <div>
-                                <span class="label">Order</span>
+                                <span class="label">Order </span>
                                 <strong>#@order.Id</strong>
                             </div>
 
@@ -32,7 +32,8 @@
 
                             <div>
                                 <span class="label">Status</span>
-                                <span class="status">Shipped</span>
+                                <span
+                                class="@(order.Status == Domain.Enums.OrderStatus.Paid ? "status-paid" : "status")">@order.Status.ToString()</span>
                             </div>
                         </div>
 
@@ -63,6 +64,12 @@
                                     <td colspan="3" class="total-label">Total</td>
                                     <td class="total-value">
                                         €@order.TotalAmount.ToString("0.00")
+                                        @if (order.Status == Domain.Enums.OrderStatus.Pending)
+                                        {
+                                            <button class="paynow-Button" @onclick="() => PayNow(order.Id)">
+                                                <span class="checkout-text">Pay now</span>
+                                            </button>
+                                        }
                                     </td>
                                 </tr>
                             </tfoot>

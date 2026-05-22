@@ -13,6 +13,8 @@ public partial class CartView : ComponentBase, IDisposable
     [Inject] public required NotificationService NotificationService { get; set; }
     [Inject] public required TokenService TokenService { get; set; }
     [Inject] public required CustomerState CustomerState { get; set; }
+    [Inject] public required PaymentService PaymentService { get; set; }
+    [Inject] public required NavigationManager Navigation { get; set; }
 
     public List<CartItemsDTO> Cart { get; set; } = [];
     public CreateOrderDTO CreateOrderDto { get; set; } = new CreateOrderDTO();
@@ -48,7 +50,23 @@ public partial class CartView : ComponentBase, IDisposable
         CartService.Remove(menuItemId);
     }
 
-    private async Task PlaceOrder()
+
+    private async Task Pay()
+    {
+
+        var orderId = await PlaceOrder();
+        if (orderId != 0)
+        {
+            var url = await PaymentService.CreateCheckout(orderId);
+            if (!string.IsNullOrEmpty(url))
+            {
+                Navigation.NavigateTo(url, forceLoad: true);
+            }
+        }
+
+    }
+
+    private async Task<int> PlaceOrder()
     {
         try
         {
@@ -61,7 +79,7 @@ public partial class CartView : ComponentBase, IDisposable
             CreateOrderDto.CustomerId = Customer is not null ? Customer.Id : 0;
             CreateOrderDto.OrderItems = orderItems;
 
-            var isCreated = await OrderService.CreateOrderAsync(CreateOrderDto);
+            var (isCreated, orderId) = await OrderService.CreateOrderAsync(CreateOrderDto);
             if (isCreated)
             {
                 Cart.Clear();
@@ -72,15 +90,19 @@ public partial class CartView : ComponentBase, IDisposable
                 }
                 await NotificationService.Success("Order placed successfully!");
                 StateHasChanged();
+                return orderId;
             }
             else
             {
                 await NotificationService.Error("Failed to create order.");
+                return 0;
             }
         }
         catch (Exception ex)
         {
             await NotificationService.Error("Failed to create order. " + ex.Message);
+            Console.WriteLine(ex.Message);
+            return 0;
         }
 
     }

@@ -1,3 +1,5 @@
+using PizzaApp.Domain.Enums;
+
 namespace PizzaApp.Domain.Entities;
 public class Order
 {
@@ -15,5 +17,5 @@ public class Order
     public  decimal TotalAmount { get; set; }
     public string DeliveringAddress { get; set; } = "";
 
-    //public OrderStatus Status { get; set; }
+    public OrderStatus Status { get; set; } = OrderStatus.Pending;
 }
